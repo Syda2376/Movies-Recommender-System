@@ -1,4 +1,4 @@
- ---------------------------------------------------------------
+# ---------------------------------------------------------------
 # Movie Recommender System (Streamlit app)
 #
 # Pick a movie from the dropdown and the app shows the 5 most
@@ -29,9 +29,9 @@ PLACEHOLDER = "https://via.placeholder.com/500x750?text=No+Poster"
 # so a dropped connection or rate limit doesn't crash the app.
 session = requests.Session()
 retries = Retry(
-    total=5,                                         # retry up to 5 times
-    backoff_factor=1,                                # wait longer between each retry
-    status_forcelist=[429, 500, 502, 503, 504],      # retry on these HTTP errors
+    total=5,  # retry up to 5 times
+    backoff_factor=1,  # wait longer between each retry
+    status_forcelist=[429, 500, 502, 503, 504],  # retry on these HTTP errors
 )
 session.mount("https://", HTTPAdapter(max_retries=retries))
 
@@ -107,5 +107,5 @@ if st.button("Recommend"):
     cols = st.columns(5)
     for col, name, poster in zip(cols, names, posters):
         with col:
-            st.text(name)     # movie title
+            st.text(name)  # movie title
             st.image(poster)  # movie poster
